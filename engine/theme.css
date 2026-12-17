@@ -1,0 +1,114 @@
+@font-face{font-family:Title;src:url(vendor/fonts/caprasimo-latin-400-normal.woff2)}
+@font-face{font-family:Title;src:url(vendor/fonts/caprasimo-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Swash;font-style:italic;font-weight:100 900;src:url(vendor/fonts/fraunces-latin-full-italic.woff2)}
+@font-face{font-family:Body;font-weight:200 1000;src:url(vendor/fonts/nunito-latin-wght-normal.woff2)}
+@font-face{font-family:Hand;font-weight:100 800;src:url(vendor/fonts/playpen-sans-latin-wght-normal.woff2)}
+@page{size:297mm 420mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#page{position:relative;width:297mm;height:420mm;overflow:hidden;color:var(--ink);font:600 13pt/1.28 Body}
+#page>svg{position:absolute;left:0;top:0;width:297mm;height:420mm}
+#back{z-index:0}#front{z-index:3;pointer-events:none}
+.block{position:absolute;z-index:1}
+.swash{font-family:Swash;font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 60}
+b{font-weight:900}
+mjx-container{font-size:104%!important}
+mjx-container svg path{stroke:currentColor;stroke-width:9}
+mjx-container[display="true"]{margin:0!important;text-align:left!important;display:block}
+
+/* title */
+.title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5mm;color:#fff}
+.title h1{font:400 57pt/1 Title;letter-spacing:-.3pt;white-space:nowrap}
+.title .swash{font-size:31pt;font-weight:650;line-height:1;transform:rotate(-1.5deg);white-space:nowrap;align-self:flex-end;margin-right:14mm}
+
+/* intro */
+.intro{display:grid;grid-template-columns:112mm 1fr;grid-template-rows:100%;gap:7mm}
+.intro .text{padding:0 6mm;display:flex;align-items:center;font-size:14.5pt;line-height:1.3}
+.intro .path{display:flex;flex-direction:column;justify-content:space-between}
+.intro .lab{text-align:center;font-size:17pt;font-weight:650;height:8.6mm;line-height:8.6mm}
+.intro .chips{display:flex;justify-content:space-between;align-items:center;height:12mm}
+.intro .chip{font:400 14.5pt/12mm Title;padding:0 3.4mm;height:12mm;white-space:nowrap}
+
+/* legend */
+.legend{display:grid;grid-template-columns:38mm 1fr;grid-template-rows:100%;gap:5mm;padding-right:4mm}
+.legend .head,.table .head{display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:400 22pt/1.02 Title;padding:0 3mm}
+.legend .body{display:flex;flex-direction:column;justify-content:center;gap:1.2mm}
+.legend .items{display:grid;grid-template-columns:auto auto auto;column-gap:6mm;row-gap:.4mm;justify-content:space-between}
+.legend .item{line-height:1.18;display:flex;gap:2mm;align-items:baseline;white-space:nowrap}
+.legend .item .sym{font-size:15pt}
+.legend .foot{font-size:13.5pt;font-weight:600}
+
+/* step */
+.step{display:grid;grid-template-columns:52mm 136mm 34mm 1fr;grid-template-rows:100%;gap:3mm;padding:2.6mm 3mm 2.6mm 2.6mm}
+.step>*{min-height:0;min-width:0}
+.step.noplot{grid-template-columns:52mm 136mm 1fr}
+.sub span,.note{text-wrap:balance}.pt span{text-wrap:pretty;overflow-wrap:normal}
+.step .tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2mm;padding:0 2mm}
+.step .name{display:flex;align-items:center;gap:1.4mm;align-self:stretch;color:#fff;height:14mm;margin:0 -2mm;padding:0 2mm 0 1.6mm}
+.step .no{font:400 19pt/10.6mm Title;width:10.6mm;height:10.6mm;text-align:center;flex:none}
+.step .name h2{font:400 17.5pt/1 Title;white-space:nowrap}
+.step .sub{flex:1;display:flex;align-items:center;font-size:16.5pt;font-weight:600;line-height:1.14}
+.step .math{display:grid;grid-template-columns:1fr var(--notes,45.5mm);grid-template-rows:100%;gap:5mm}
+.step .formulas{display:flex;flex-direction:column;justify-content:space-evenly;padding:1mm 0 1mm 3.5mm;font-size:20.5pt;white-space:nowrap}
+.step .formulas>div,.step .formulas mjx-container{width:max-content;line-height:0;display:block}
+.step .formulas svg{display:block}
+.step .notes{display:flex;flex-direction:column;justify-content:space-evenly;gap:1.2mm;font:500 11.8pt/1.24 Hand}
+.step .note{padding:1.2mm 2.4mm;width:max-content;max-width:var(--notes,45.5mm)}
+.step .note b{font-weight:800}
+.step .plot{display:flex;flex-direction:column;gap:1.8mm}
+.step .plot .map{flex:1;position:relative;min-height:0}
+.step .side{padding-right:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.4mm;padding:.6mm 0}
+.step .params{display:flex;flex-wrap:wrap;gap:1.5mm 2mm}
+.step .param{display:flex;align-items:baseline;gap:1.6mm;padding:.5mm 2.4mm;white-space:nowrap;font-size:12.5pt;font-weight:800}
+.step .param .sym{font-size:15pt}
+.step .points{display:flex;flex-direction:column;gap:1mm;font-size:12.7pt;line-height:1.16}
+.step .pt{display:grid;grid-template-columns:5.6mm 1fr;gap:1.8mm}
+.step .pt i{width:5.6mm;height:5.6mm;display:block}
+.step .pt i svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+
+/* problem */
+.problem{display:grid;grid-template-columns:52mm 1fr;grid-template-rows:100%;gap:4mm;padding:2.6mm 4mm 2.6mm 2.6mm}
+.problem .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4mm;color:#fff;text-align:center}
+.problem .tile svg{width:9.5mm}
+.problem h2{font:400 18.5pt/1.05 Title}
+.problem .rows{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.problem .row{display:grid;grid-template-columns:29mm 1fr;gap:3mm;align-items:center}
+.problem .label{font-size:15pt;font-weight:650;line-height:1.05}
+.problem .chain{display:grid;gap:5.5mm;font:500 11.8pt/1.24 Hand}
+.problem .link{display:flex;align-items:center;justify-content:center;text-align:center;padding:1mm 1.6mm;min-height:11.8mm}
+.problem .link b{font-weight:800}
+.problem .fixes{display:grid;gap:5.5mm;font-size:12.7pt;line-height:1.16}
+.problem .fix{display:grid;grid-template-columns:5.6mm 1fr;gap:1.8mm}
+.problem .fix i{width:5.6mm;height:5.6mm;display:block}
+.problem .fix i svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+.problem span{text-wrap:balance}
+
+.problem.cured{display:flex;flex-direction:column;justify-content:space-between;padding:2.6mm 2.8mm}
+.cured .top{display:grid;grid-template-columns:52mm 1fr;gap:6mm}
+.cured .tile{flex-direction:row;gap:2mm}.cured .tile svg{width:7.5mm}.cured h2{font-size:17pt;white-space:nowrap}
+.cured .mid{display:flex;justify-content:space-between;align-items:center;padding:0 1mm}
+.cured .label{font-size:17pt;line-height:1;white-space:nowrap}
+.cards{display:grid;gap:2.6mm}
+.card{display:flex;flex-direction:column;align-items:center;min-width:0}
+.cname{align-self:stretch;text-align:center;color:#fff;font:400 15.5pt/7.6mm Title;height:7.6mm}
+.csub{font-size:11.4pt;font-weight:650;line-height:5.6mm;white-space:nowrap}
+.cmap{position:relative;align-self:stretch;margin:0 2mm}
+.cnote{font:500 11.8pt/1.2 Hand;text-align:center;text-wrap:balance;padding:.9mm 1.4mm;margin-top:1.4mm;width:49mm;height:12mm;display:flex;align-items:center;justify-content:center}
+.cnote b{font-weight:800}.cnote>span{display:block}
+.cform{height:16mm;padding-top:3.8mm;display:flex;align-items:center;font-size:13pt;line-height:0;white-space:nowrap}
+.cgrad{align-self:stretch;margin:1mm 2mm 2mm;height:6.4mm;display:flex;align-items:center;justify-content:center;font-size:12.2pt;font-weight:700;white-space:nowrap}
+.also{display:flex;align-items:center;gap:4.5mm;font-size:12.7pt;line-height:1}
+.also .fix{display:flex;align-items:center;gap:1.6mm;white-space:nowrap}
+
+/* banner */
+.banner{display:flex;align-items:center;justify-content:center;font-size:22.5pt}
+.banner .swash{white-space:nowrap}
+
+/* table */
+.table{display:grid;grid-template-columns:38mm 1fr;grid-template-rows:100%;gap:4mm}
+.table .grid{display:grid;align-items:stretch}
+.table .c{display:flex;align-items:center;padding:0 2.4mm;font-size:12.8pt;min-width:0;white-space:nowrap}
+.table .h{font-weight:900;font-size:12.4pt;white-space:normal;line-height:1.08}
+.table .k{font:400 14pt/1 Title}
+.imprint{position:absolute;z-index:1;right:9mm;top:412.1mm;height:3.2mm;font-size:8pt;line-height:3.2mm;font-weight:600;color:#858BA0;white-space:nowrap}
+.foot-line{position:absolute;z-index:1;left:12mm;right:12mm;font-size:10pt;line-height:4.4mm;height:4.4mm;color:#5C6178;text-align:center;white-space:nowrap}

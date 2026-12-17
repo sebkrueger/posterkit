@@ -1,0 +1,181 @@
+# Activation functions, English. Variable z is the input of every function.
+# The forward pass uses f(z), the backward pass its gradient f'(z).
+poster:
+  title: Activation Functions
+  tagline: nine functions, one famous problem
+  color: teal
+  lang: en
+  version: 1.0
+  created: 2026-12-17
+  footer: 'Solid $f(z)$, dashed $f^{\prime}(z)$, white ReLU, $\alpha = 0.1$, 0.25 and 1. At the kink $z = 0$ the gradient is a convention. Far below 0 it fades for ELU, GELU and Softplus.'
+
+blocks:
+  - id: intro
+    type: intro
+    height: 21
+    text: '**Why?** Without activations, a network stays linear, no matter how deep it is.'
+    path_label: from soft switch to probabilities
+    path:
+      - {text: Sigmoid, color: blue}
+      - {text: Tanh, color: green}
+      - {text: ReLU, color: orange}
+      - {text: ReLU family, color: yellow}
+      - {text: Softmax, color: purple}
+
+  - id: symbols
+    type: legend
+    height: 24
+    color: teal
+    title: Who is who?
+    items:
+      - '$z$ | pre-activation, $z = \boldsymbol{w}^{\mathrm{T}}\boldsymbol{x} + b$'
+      - '$f(z)$ | output in the forward pass'
+      - '$f^{\prime}(z)$ | Local derivative used in backprop'
+      - '$\alpha$ | shapes the negative side'
+      - '$p_k, y_k$ | prediction and truth, class $k$'
+      - '$L, C$ | loss, number of classes'
+    footnote: Small activation derivatives can weaken gradient flow.
+
+  - id: sigmoid
+    type: step
+    height: 38
+    color: blue
+    number: 1
+    title: Sigmoid
+    subtitle: Squeezes all between 0 and 1
+    formula_size: 19
+    formulas:
+      - '\sigma(z) = \dfrac{1}{1 + \mark{exp}{e^{-z}}}'
+      - '\sigma^{\prime}(z) = \mark{slope}{\sigma(z)\,\bigl(1-\sigma(z)\bigr)}'
+    notes:
+      - {to: exp, text: 'Almost 0 for large $z$, so $\sigma \approx 1$'}
+      - {to: slope, text: '≤ 0.25, promotes vanishing gradients'}
+    plot: {type: curve, f: '1/(1+exp(-z))', df: 'exp(-z)/(1+exp(-z))**2', x: [-5, 5], y: [-0.25, 1.25]}
+    points:
+      use: 'Binary classificat.'
+      plus: Made for binary cross-entropy
+      minus: Gradient vanishes far from 0
+
+  - id: tanh
+    type: step
+    height: 37.6
+    color: green
+    number: 2
+    title: Tanh
+    subtitle: Like Sigmoid, but centered at 0
+    formula_size: 19
+    formulas:
+      - '\tanh(z) = \dfrac{e^z - e^{-z}}{\mark{norm}{e^z + e^{-z}}}'
+      - '\tanh^{\prime}(z) = \mark{slope}{1 - \tanh^2(z)}'
+    notes:
+      - {to: norm, text: 'Keeps the value between **−1 and 1**'}
+      - {to: slope, text: 'Exactly **1** at 0, almost 0 far out'}
+    plot: {type: curve, f: 'tanh(z)', df: '1-tanh(z)**2', x: [-4, 4], y: [-1.3, 1.3]}
+    points:
+      use: Recurrent nets
+      plus: Outputs centered at 0
+      minus: Gradient vanishes far from 0
+
+  - id: relu
+    type: step
+    height: 38.5
+    color: orange
+    number: 3
+    title: ReLU
+    subtitle: Negative becomes 0
+    formula_size: 19
+    formulas:
+      - '\mathrm{ReLU}(z) = \mark{max}{\max(0, z)}'
+      - '\mathrm{ReLU}^{\prime}(z) = \begin{cases} 0 & \mark{off}{z \le 0} \\ 1 & \mark{on}{z > 0} \end{cases}'
+    notes:
+      - {to: max, text: 'Simply **cuts** at 0'}
+      - {to: 'off', text: '**Blocked:** nothing is learned here'}
+      - {to: 'on', text: 'Gradient passes **unchanged**'}
+    plot: {type: curve, f: 'max(0,z)', df: '1 if z > 0 else 0', x: [-3, 3], y: [-0.8, 3]}
+    points:
+      use: Default for hidden layers
+      plus: Fast, gradient does not shrink
+      minus: Neurons can die
+
+  - id: dying
+    type: problem
+    height: 97
+    color: pink
+    title: Dying ReLU
+    chain:
+      - 'Unfavorable init or parameter updates'
+      - '$z \le 0$ for **every** input'
+      - 'Output 0 and **gradient 0**'
+      - 'No learning signal'
+    fixes_label: Give the negative side a gradient
+    cure_color: yellow
+    plot_height: 13.6
+    cures:
+      - title: Leaky ReLU
+        subtitle: a small fixed slope
+        text: '$\alpha > 0$ is **fixed,** often 0.01'
+        formula: 'f = \begin{cases} \mark{diff}{\alpha} z & z \le 0 \\ z & z > 0 \end{cases}'
+        gradient: '$f^{\prime} = \alpha$ for $z \le 0$'
+        plot: {type: curve, f: 'max(0.1*z, z)', df: '1 if z > 0 else 0.1', ghost: 'max(0, z)', x: [-4, 4], y: [-1.25, 2]}
+      - title: PReLU
+        subtitle: Parametric ReLU
+        text: '$\alpha$ is **learned** during training'
+        formula: 'f = \begin{cases} \mark{diff}{\alpha} z & z \le 0 \\ z & z > 0 \end{cases}'
+        gradient: '$f^{\prime} = \alpha$ for $z \le 0$'
+        plot: {type: curve, f: 'max(0.25*z, z)', df: '1 if z > 0 else 0.25', ghost: 'max(0, z)', x: [-4, 4], y: [-1.25, 2]}
+      - title: ELU
+        subtitle: Exponential Linear Unit
+        text: '**Curve** that levels off at $-\alpha$'
+        formula: 'f = \begin{cases} \mark{diff}{\alpha (e^z - 1)} & z \le 0 \\ z & z > 0 \end{cases}'
+        gradient: '$f^{\prime} = \alpha e^z$ for $z \le 0$'
+        plot: {type: curve, f: 'z if z > 0 else exp(z)-1', df: '1 if z > 0 else exp(z)', ghost: 'max(0, z)', x: [-4, 4], y: [-1.25, 2]}
+      - title: GELU
+        subtitle: Gaussian Error Linear Unit
+        text: '**Soft gate:** normal CDF $\Phi$, density $\varphi$'
+        formula: 'f = z \cdot \mark{diff}{\Phi(z)}'
+        gradient: '$f^{\prime} = \Phi(z) + z\,\varphi(z)$'
+        plot: {type: curve, f: 'z*0.5*(1+erf(z/sqrt(2)))', df: '0.5*(1+erf(z/sqrt(2))) + z*exp(-z*z/2)/sqrt(2*pi)', ghost: 'max(0, z)', x: [-4, 4], y: [-1.25, 2]}
+      - title: Softplus
+        subtitle: the smooth ReLU
+        text: '**No kink,** output always above 0'
+        formula: 'f = \mark{diff}{\ln(1 + e^z)}'
+        gradient: '$f^{\prime} = \sigma(z)$, Sigmoid'
+        plot: {type: curve, f: 'log(1+exp(z))', df: '1/(1+exp(-z))', ghost: 'max(0, z)', x: [-4, 4], y: [-1.25, 2]}
+    fixes:
+      - smaller learning rate
+      - He initialization
+      - batch norm
+
+  - id: softmax
+    type: step
+    height: 37.5
+    color: purple
+    number: 4
+    title: Softmax
+    subtitle: Many scores, together 100%
+    formula_size: 18
+    formulas:
+      - 'p_k = \dfrac{e^{z_k}}{\mark{sum}{\sum_{j=1}^{C} e^{z_j}}}'
+      - '\partial L / \partial z_k = \mark{error}{p_k - y_k}'
+    notes:
+      - {to: sum, text: 'The **total:** now all $p_k$ sum to 1'}
+      - {to: error, text: '**Cross-entropy:** just prediction minus truth'}
+    plot: {type: softmax, z: [2, 1, 0.1]}
+    points:
+      use: 'Output: $C$ classes'
+      plus: Made for cross-entropy
+      minus: Often overconfident
+
+  - id: summary
+    type: table
+    height: 40.9
+    color: teal
+    title: All at a glance
+    columns: ['Function', 'Negative inputs become', 'Gradient', 'Where to use', 'Remember']
+    widths: [38, 46, 36, 70, 50]
+    rows:
+      - {color: blue, cells: ['Sigmoid', 'less than 0.5', 'at most 0.25', 'output + binary cross-entropy', 'a soft switch']}
+      - {color: green, cells: ['Tanh', 'between −1 and 0', 'at most 1', 'recurrent networks', 'Zero-centered']}
+      - {color: orange, cells: ['ReLU', 'exactly 0', '0 or 1', 'hidden layers, first choice', 'pass or block']}
+      - {color: yellow, cells: ['ReLU family', 'damped, not cut off', 'not stuck at 0', 'hidden layers, if ReLUs die', 'the door stays ajar']}
+      - {color: purple, cells: ['Softmax', 'relat. to other logits', 'Jacobian', 'output + cross-entropy', 'splits up 100%']}

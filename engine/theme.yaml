@@ -1,0 +1,15 @@
+# Look of every poster. Change here only if ALL posters should change.
+page: {width: 297, height: 420, margin: 8, title_height: 37, gap: 3.3}
+colors:          # deep = titles and lines, mid = tiles, light = areas, wash = background
+  blue:   {deep: "#1B5AA6", mid: "#A3CDF7", light: "#D3E7FC", wash: "#EEF6FE"}
+  green:  {deep: "#23744A", mid: "#A9DFB9", light: "#D2EFDB", wash: "#EEF9F1"}
+  yellow: {deep: "#8A5A00", mid: "#FFD980", light: "#FFECB5", wash: "#FFF8E2"}
+  purple: {deep: "#6538A5", mid: "#CFB6F4", light: "#E6D9FA", wash: "#F6F1FE"}
+  pink:   {deep: "#B92A5A", mid: "#FFB3C7", light: "#FFD7E1", wash: "#FFF0F4"}
+  teal:   {deep: "#0F6E73", mid: "#9ADCDD", light: "#CBEFEF", wash: "#EBF9F9"}
+  orange: {deep: "#A8470F", mid: "#FFC09A", light: "#FFDEC9", wash: "#FFF3EB"}
+  navy:   {deep: "#202F63", mid: "#B4C2EC", light: "#DCE3F8", wash: "#F2F5FD"}
+ink: "#23263B"
+author: Sebastian Krüger   # printed in the corner of every poster
+wobble: 0          # edges: 0 = straight and calm, 1 = hand-drawn
+line: 0.4          # thickness of box outlines in mm

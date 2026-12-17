@@ -1,0 +1,168 @@
+# Poster source. This is the only file to edit for content changes.
+# Text: **bold**, *italic*, formulas as LaTeX between $...$.
+# \mark{name}{...} tags a part of a formula; a note with "to: name" gets an arrow to it.
+
+poster:
+  title: Deep Learning Optimizers
+  tagline: from SGD to Adam
+  color: navy
+  lang: en
+  version: 1.2
+  created: 2026-12-17
+  note_width: 41
+  footer: 'Maps: start at the white dot, minimum at the star, one dot per step. 22 steps in the same valley, step size chosen per method.'
+
+blocks:
+  - id: intro
+    type: intro
+    height: 21
+    text: '**Goal:** make the loss $L(\boldsymbol{\theta})$ small. Backpropagation gives the slope, the optimizer decides the step.'
+    path_label: more memory, more adaptivity
+    path:
+      - {text: SGD, color: blue}
+      - {text: Momentum, color: green}
+      - {text: Nesterov, color: yellow}
+      - {text: RMSProp, color: purple}
+      - {text: Adam, color: pink}
+
+  - id: symbols
+    type: legend
+    height: 29
+    color: navy
+    title: Who is who?
+    items:
+      - '$\boldsymbol{\theta}^{(k)}$ | parameters at step $k = 0, 1, \dots$'
+      - '$\boldsymbol{g}^{(k)}$ | gradient of the current batch'
+      - '$\eta$ | learning rate, the step size'
+      - '$\boldsymbol{m}^{(k)}$ | 1st moment: past gradients'
+      - '$\boldsymbol{v}^{(k)}$ | 2nd moment: past squares'
+      - '$\hat{\boldsymbol{m}}^{(k)}, \hat{\boldsymbol{v}}^{(k)}$ | after the Bias Correction'
+      - '$\mu, \rho, \beta_1, \beta_2$ | decay rates, 0 to 1'
+      - '$\varepsilon$ | tiny constant, often $10^{-8}$'
+      - '$\boldsymbol{m}^{(0)}, \boldsymbol{v}^{(0)}$ | Initialized to zero'
+    footnote: '$\boldsymbol{m}$ remembers the direction, $\boldsymbol{v}$ the size. Squares, roots and divisions act per parameter.'
+
+  - id: sgd
+    type: step
+    height: 40
+    color: blue
+    number: 1
+    title: SGD
+    subtitle: Stochastic Gradient Descent
+    formulas:
+      - '\mark{grad}{\boldsymbol{g}^{(k)}} = \nabla_{\!\boldsymbol{\theta}} \mathcal{L}(\boldsymbol{\theta}^{(k)})'
+      - '\boldsymbol{\theta}^{(k+1)} = \boldsymbol{\theta}^{(k)} - \mark{eta}{\eta}\,\mark{now}{\boldsymbol{g}^{(k)}}'
+    notes:
+      - {to: grad, text: '**Slope** of the loss for this batch'}
+      - {to: now, text: '**No memory,** just this gradient'}
+      - {to: eta, text: '**How far** to walk'}
+    plot: {method: sgd, eta: 0.155, steps: 22}
+    points:
+      use: Simple, fast baseline
+      plus: Lean, and often generalizes well
+      minus: Zigzags through narrow valleys
+
+  - id: momentum
+    type: step
+    height: 40
+    color: green
+    number: 2
+    title: Momentum
+    subtitle: SGD with a memory
+    formulas:
+      - '\boldsymbol{m}^{(k+1)} = \mark{memory}{\mu \boldsymbol{m}^{(k)}} + \boldsymbol{g}^{(k)}'
+      - '\boldsymbol{\theta}^{(k+1)} = \boldsymbol{\theta}^{(k)} - \eta\,\mark{velocity}{\boldsymbol{m}^{(k+1)}}'
+    notes:
+      - {to: memory, text: '**Memory:** $\mu$ lets the past fade'}
+      - {to: velocity, text: 'Steady direction? Steps grow up to **10×** at $\mu = 0.9$'}
+    plot: {method: momentum, eta: 0.035, mu: 0.8, steps: 22}
+    points:
+      use: Often better than plain SGD
+      plus: Smoother and faster
+      minus: Overshoots if $\mu$ or $\eta$ is too big
+
+  - id: nesterov
+    type: step
+    height: 42
+    color: yellow
+    number: 3
+    title: Nesterov
+    subtitle: Momentum that looks ahead
+    formula_size: 17.5
+    formulas:
+      - '\boldsymbol{\tilde{\theta}}^{(k)} = \mark{ahead}{\boldsymbol{\theta}^{(k)} - \eta\mu \boldsymbol{m}^{(k)}}'
+      - '\boldsymbol{m}^{(k+1)} = \mu \boldsymbol{m}^{(k)} + \mark{early}{\nabla_{\!\boldsymbol{\theta}} \mathcal{L}(\boldsymbol{\tilde{\theta}}^{(k)}})'
+      - '\boldsymbol{\theta}^{(k+1)} = \boldsymbol{\theta}^{(k)} - \eta\,\boldsymbol{m}^{(k+1)}'
+    notes:
+      - {to: ahead, side: right, text: '**Look ahead:** slope where we would land'}
+      - {to: early, side: bottom, at: 0.9, text: 'So the gradient can **brake early**'}
+    plot: {method: nesterov, eta: 0.035, mu: 0.8, steps: 22}
+    points:
+      use: If Momentum overshoots
+      plus: Reacts earlier than Momentum
+      minus: A bit harder to picture
+
+  - id: rmsprop
+    type: step
+    height: 42
+    color: purple
+    number: 4
+    title: RMSProp
+    subtitle: Root Mean Square Propagation
+    formula_size: 15.7
+    formulas:
+      - '\boldsymbol{v}^{(k+1)} = \mark{mean}{\rho \boldsymbol{v}^{(k)} + (1-\rho)\,(\boldsymbol{g}^{(k)})^2}'
+      - '\boldsymbol{\theta}^{(k+1)} = \boldsymbol{\theta}^{(k)} - \eta\,\dfrac{\boldsymbol{g}^{(k)}}{\mark{root}{\sqrt{\boldsymbol{v}^{(k+1)}}} + \mark{eps}{\varepsilon}}'
+    notes:
+      - {to: mean, text: '**Running mean** of squared gradients'}
+      - {to: eps, text: 'No division by 0'}
+      - {to: root, text: 'Big gradients? **Smaller steps**'}
+    plot: {method: rmsprop, eta: 0.25, rho: 0.9, steps: 22}
+    points:
+      use: Gradients of very different size
+      plus: Own step size for every parameter
+      minus: No momentum in the basic form
+
+  - id: adam
+    type: step
+    height: 62
+    color: pink
+    number: 5
+    title: Adam
+    subtitle: Adaptive Moment Estimation
+    formula_size: 12.5
+    formulas:
+      - '\boldsymbol{m}^{(k+1)} = \beta_1 \boldsymbol{m}^{(k)} + (1-\beta_1)\,\mark{dir}{\boldsymbol{g}^{(k)}}'
+      - '\boldsymbol{v}^{(k+1)} = \beta_2 \boldsymbol{v}^{(k)} + (1-\beta_2)\,\mark{scale}{(\boldsymbol{g}^{(k)})^2}'
+      - '\hat{\boldsymbol{m}}^{(k+1)} = \dfrac{\boldsymbol{m}^{(k+1)}}{1-\beta_1^{k+1}} \quad \hat{\boldsymbol{v}}^{(k+1)} = \dfrac{\boldsymbol{v}^{(k+1)}}{\mark{fix}{1-\beta_2^{k+1}}}'
+      - '\boldsymbol{\theta}^{(k+1)} = \boldsymbol{\theta}^{(k)} - \eta\,\mark{step}{\dfrac{\hat{\boldsymbol{m}}^{(k+1)}}{\sqrt{\hat{\boldsymbol{v}}^{(k+1)}} + \varepsilon}}'
+    notes:
+      - {to: dir, text: '**Direction,** as in Momentum'}
+      - {to: scale, text: '**Scale,** as in RMSProp'}
+      - {to: fix, text: '**Bias Correction:** both start at 0'}
+      - {to: step, text: 'The **best of both**'}
+    plot: {method: adam, eta: 0.35, beta1: 0.8, beta2: 0.95, steps: 22}
+    points:
+      use: Popular first choice
+      plus: Fast, little tuning, fine with sparse gradients
+      minus: SGD + Momentum can generalize better
+
+  - id: banner
+    type: banner
+    height: 10
+    color: pink
+    text: Adam = Momentum + RMSProp + Bias Correction
+
+  - id: summary
+    type: table
+    height: 43
+    color: navy
+    title: All at a glance
+    columns: ['Optimizer', 'Remembers gradients?', 'Own step per parameter?', 'Typical start', 'Main idea']
+    widths: [35, 36, 38, 72, 58]
+    rows:
+      - {color: blue, cells: ['SGD', 'no', 'no', '$\eta = 10^{-2}$ to $10^{-1}$', 'follow the slope']}
+      - {color: green, cells: ['Momentum', 'yes', 'no', '$\mu = 0.9$, $\eta$ as for SGD', 'smooth and accelerate']}
+      - {color: yellow, cells: ['Nesterov', 'yes', 'no', '$\mu = 0.9$, $\eta$ as for SGD', 'look ahead, then step']}
+      - {color: purple, cells: ['RMSProp', 'squares only', 'yes', '$\rho = 0.9$, $\eta = 10^{-3}$', 'divide by recent size']}
+      - {color: pink, cells: ['Adam', 'both', 'yes', '$\beta_1 = 0.9$, $\beta_2 = 0.999$, $\eta = 10^{-3}$', 'Momentum + RMSProp']}

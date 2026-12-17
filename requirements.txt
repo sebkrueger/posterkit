@@ -1,0 +1,6 @@
+pyyaml
+playwright
+pypdf
+pypdfium2
+pillow
+numpy
